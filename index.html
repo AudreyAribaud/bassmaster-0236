@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BassMaster - Apprendre la Basse</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#1a1a24">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-weight/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <i class="fa-solid fa-guitar"></i>
+            <h1>BassMaster</h1>
+        </div>
+        <button id="install-btn" class="btn-install" style="display: none;">
+            <i class="fa-solid fa-download"></i> Installer
+        </button>
+    </header>
+
+    <main>
+        <!-- SECTION MANCHE (FRETBOARD) -->
+        <section id="fretboard-tab" class="tab-content active">
+            <div class="controls-card">
+                <h2><i class="fa-solid fa-sliders"></i> Visualiseur de Manche</h2>
+                <p>Cliquez sur les frettes pour jouer les notes. Sélectionnez une gamme pour l'afficher.</p>
+                <div class="selectors">
+                    <div class="control-group">
+                        <label for="scale-root">Tonique :</label>
+                        <select id="scale-root">
+                            <option value="C">Do (C)</option>
+                            <option value="C#">Do# (C#)</option>
+                            <option value="D">Ré (D)</option>
+                            <option value="D#">Ré# (D#)</option>
+                            <option value="E" selected>Mi (E)</option>
+                            <option value="F">Fa (F)</option>
+                            <option value="F#">Fa# (F#)</option>
+                            <option value="G">Sol (G)</option>
+                            <option value="G#">Sol# (G#)</option>
+                            <option value="A">La (A)</option>
+                            <option value="A#">La# (A#)</option>
+                            <option value="B">Si (B)</option>
+                        </select>
+                    </div>
+                    <div class="control-group">
+                        <label for="scale-type">Gamme :</label>
+                        <select id="scale-type">
+                            <option value="none">Aucune (Toutes les notes)</option>
+                            <option value="major">Majeure</option>
+                            <option value="minor">Mineure Naturelle</option>
+                            <option value="pentatonic-minor">Pentatonique Mineure</option>
+                            <option value="blues">Blues</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div class="fretboard-container">
+                <div class="fretboard-scroll">
+                    <div class="fretboard" id="fretboard">
+                        <!-- Généré dynamiquement en JS -->
+                    </div>
+                </div>
+                <div class="scroll-indicator"><i class="fa-solid fa-arrows-left-right"></i> Faites défiler vers la droite pour plus de frettes</div>
+            </div>
+        </section>
+
+        <!-- SECTION ACCORDEUR (TUNER) -->
+        <section id="tuner-tab" class="tab-content">
+            <div class="card tuner-card">
+                <h2><i class="fa-solid fa-wave-square"></i> Accordeur de Référence</h2>
+                <p>Cliquez sur une corde pour entendre sa note de référence (Accordage Standard E-A-D-G).</p>
+                <div class="tuner-pegs">
+                    <button class="peg-btn" data-note="G" data-octave="2">G <span class="sub">Sol</span></button>
+                    <button class="peg-btn" data-note="D" data-octave="2">D <span class="sub">Ré</span></button>
+                    <button class="peg-btn" data-note="A" data-octave="1">A <span class="sub">La</span></button>
+                    <button class="peg-btn" data-note="E" data-octave="1">E <span class="sub">Mi</span></button>
+                </div>
+                <button id="stop-tuner" class="btn btn-danger"><i class="fa-solid fa-stop"></i> Arrêter le son</button>
+            </div>
+        </section>
+
+        <!-- SECTION METRONOME -->
+        <section id="metronome-tab" class="tab-content">
+            <div class="card metronome-card">
+                <h2><i class="fa-solid fa-clock"></i> Métronome</h2>
+                <div class="tempo-display">
+                    <span id="bpm-value">100</span> <span class="bpm-unit">BPM</span>
+                </div>
+                <div class="visual-beat-container">
+                    <div class="beat-indicator" id="beat-1"></div>
+                    <div class="beat-indicator" id="beat-2"></div>
+                    <div class="beat-indicator" id="beat-3"></div>
+                    <div class="beat-indicator" id="beat-4"></div>
+                </div>
+                <div class="metronome-controls">
+                    <button class="btn-round" id="bpm-minus"><i class="fa-solid fa-minus"></i></button>
+                    <input type="range" id="bpm-slider" min="40" max="220" value="100">
+                    <button class="btn-round" id="bpm-plus"><i class="fa-solid fa-plus"></i></button>
+                </div>
+                <button id="metronome-toggle" class="btn btn-primary"><i class="fa-solid fa-play"></i> Démarrer</button>
+            </div>
+        </section>
+
+        <!-- SECTION JEU / QUIZ -->
+        <section id="quiz-tab" class="tab-content">
+            <div class="card quiz-card">
+                <h2><i class="fa-solid fa-gamepad"></i> Entraînement du Manche</h2>
+                <p>Trouvez l'emplacement de la note demandée sur le manche !</p>
+                
+                <div id="quiz-start-screen">
+                    <button id="start-quiz-btn" class="btn btn-primary">Commencer le Quiz</button>
+                </div>
+
+                <div id="quiz-game-screen" style="display: none;">
+                    <div class="quiz-stats">
+                        <span>Score: <strong id="quiz-score">0</strong></span>
+                        <span>Question: <strong id="quiz-question-count">1/10</strong></span>
+                    </div>
+                    <div class="quiz-question">
+                        Trouvez la note : <span id="target-note-display">?</span>
+                    </div>
+                    <p class="quiz-instruction">Cliquez sur la bonne frette sur le manche ci-dessous !</p>
+                    <div class="fretboard-container">
+                        <div class="fretboard-scroll">
+                            <div class="fretboard" id="quiz-fretboard">
+                                <!-- Manche interactif pour le quiz -->
+                            </div>
+                        </div>
+                    </div>
+                    <div id="quiz-feedback" class="quiz-feedback"></div>
+                </div>
+
+                <div id="quiz-end-screen" style="display: none;">
+                    <h3>Entraînement Terminé !</h3>
+                    <p class="final-score">Votre score : <span id="final-score-val">0</span>/10</p>
+                    <button id="restart-quiz-btn" class="btn btn-primary">Recommencer</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <nav class="bottom-nav">
+        <button class="nav-item active" data-tab="fretboard-tab">
+            <i class="fa-solid fa-guitar"></i>
+            <span>Manche</span>
+        </button>
+        <button class="nav-item" data-tab="tuner-tab">
+            <i class="fa-solid fa-wave-square"></i>
+            <span>Accordeur</span>
+        </button>
+        <button class="nav-item" data-tab="metronome-tab">
+            <i class="fa-solid fa-clock"></i>
+            <span>Métronome</span>
+        </button>
+        <button class="nav-item" data-tab="quiz-tab">
+            <i class="fa-solid fa-gamepad"></i>
+            <span>Quiz</span>
+        </button>
+    </nav>
+
+    <script src="app.js"></script>
+</body>
+</html>
