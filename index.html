@@ -1,166 +1,213 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>BassMaster - Apprendre la Basse</title>
-    <link rel="stylesheet" href="style.css">
-    <link rel="manifest" href="manifest.json">
-    <meta name="theme-color" content="#1a1a24">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-weight/6.4.0/css/all.min.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BassMaster Pro - Apprenez la Basse</title>
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#1e1b4b">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="style.css">
 </head>
-<body>
-    <header>
-        <div class="logo">
-            <i class="fa-solid fa-guitar"></i>
-            <h1>BassMaster</h1>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col font-sans selection:bg-indigo-500 selection:text-white">
+
+  <!-- Header -->
+  <header class="bg-slate-900/80 backdrop-blur border-b border-slate-800 sticky top-0 z-50 px-4 py-3">
+    <div class="max-w-7xl mx-auto flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="bg-gradient-to-tr from-indigo-600 to-violet-500 p-2 rounded-xl shadow-lg shadow-indigo-500/20">
+          <i data-lucide="music" class="w-6 h-6 text-white"></i>
         </div>
-        <button id="install-btn" class="btn-install" style="display: none;">
-            <i class="fa-solid fa-download"></i> Installer
+        <div>
+          <h1 class="text-xl font-bold tracking-tight bg-gradient-to-r from-white via-slate-200 to-indigo-400 bg-clip-text text-transparent">BassMaster</h1>
+          <p class="text-xs text-slate-400 font-medium">Apprenez la basse intuitivement</p>
+        </div>
+      </div>
+      
+      <div class="flex items-center gap-2">
+        <button id="btn-tuner-toggle" class="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-sm font-medium transition-all border border-slate-700">
+          <i data-lucide="activity" class="w-4 h-4 text-emerald-400"></i>
+          <span>Accordeur</span>
         </button>
-    </header>
+        <button id="install-btn" class="hidden flex items-center gap-2 px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-sm font-medium transition-all shadow-lg shadow-indigo-600/20">
+          <i data-lucide="download" class="w-4 h-4"></i>
+          <span>Installer</span>
+        </button>
+      </div>
+    </div>
+  </header>
 
-    <main>
-        <!-- SECTION MANCHE (FRETBOARD) -->
-        <section id="fretboard-tab" class="tab-content active">
-            <div class="controls-card">
-                <h2><i class="fa-solid fa-sliders"></i> Visualiseur de Manche</h2>
-                <p>Cliquez sur les frettes pour jouer les notes. Sélectionnez une gamme pour l'afficher.</p>
-                <div class="selectors">
-                    <div class="control-group">
-                        <label for="scale-root">Tonique :</label>
-                        <select id="scale-root">
-                            <option value="C">Do (C)</option>
-                            <option value="C#">Do# (C#)</option>
-                            <option value="D">Ré (D)</option>
-                            <option value="D#">Ré# (D#)</option>
-                            <option value="E" selected>Mi (E)</option>
-                            <option value="F">Fa (F)</option>
-                            <option value="F#">Fa# (F#)</option>
-                            <option value="G">Sol (G)</option>
-                            <option value="G#">Sol# (G#)</option>
-                            <option value="A">La (A)</option>
-                            <option value="A#">La# (A#)</option>
-                            <option value="B">Si (B)</option>
-                        </select>
-                    </div>
-                    <div class="control-group">
-                        <label for="scale-type">Gamme :</label>
-                        <select id="scale-type">
-                            <option value="none">Aucune (Toutes les notes)</option>
-                            <option value="major">Majeure</option>
-                            <option value="minor">Mineure Naturelle</option>
-                            <option value="pentatonic-minor">Pentatonique Mineure</option>
-                            <option value="blues">Blues</option>
-                        </select>
-                    </div>
-                </div>
+  <!-- Main Content -->
+  <main class="flex-1 max-w-7xl w-full mx-auto p-4 grid grid-cols-1 lg:grid-cols-12 gap-6">
+    
+    <!-- Left Column: Song List & Tuner -->
+    <section class="lg:col-span-4 flex flex-col gap-6">
+      
+      <!-- Tuner Card (Collapsible/Toggleable) -->
+      <div id="tuner-card" class="hidden bg-slate-900 border border-slate-800 rounded-2xl p-4 shadow-xl transition-all">
+        <div class="flex items-center justify-between mb-4">
+          <h3 class="font-semibold text-slate-200 flex items-center gap-2">
+            <i data-lucide="activity" class="text-emerald-400 w-5 h-5"></i> Accordeur de Référence
+          </h3>
+          <button id="close-tuner" class="text-slate-400 hover:text-white">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+        <p class="text-xs text-slate-400 mb-4">Cliquez sur une corde pour entendre sa note de référence (Accordage Standard EADG).</p>
+        <div class="grid grid-cols-4 gap-2">
+          <button class="tuner-pitch bg-slate-800 hover:bg-indigo-950 hover:border-indigo-500 border border-slate-700 py-3 rounded-xl font-bold text-lg transition-all" data-note="G" data-freq="98.00">
+            G <span class="block text-xs font-normal text-slate-400">Sol</span>
+          </button>
+          <button class="tuner-pitch bg-slate-800 hover:bg-indigo-950 hover:border-indigo-500 border border-slate-700 py-3 rounded-xl font-bold text-lg transition-all" data-note="D" data-freq="73.42">
+            D <span class="block text-xs font-normal text-slate-400">Ré</span>
+          </button>
+          <button class="tuner-pitch bg-slate-800 hover:bg-indigo-950 hover:border-indigo-500 border border-slate-700 py-3 rounded-xl font-bold text-lg transition-all" data-note="A" data-freq="55.00">
+            A <span class="block text-xs font-normal text-slate-400">La</span>
+          </button>
+          <button class="tuner-pitch bg-slate-800 hover:bg-indigo-950 hover:border-indigo-500 border border-slate-700 py-3 rounded-xl font-bold text-lg transition-all" data-note="E" data-freq="41.20">
+            E <span class="block text-xs font-normal text-slate-400">Mi</span>
+          </button>
+        </div>
+        <div class="mt-4 text-center">
+          <button id="stop-tuner" class="hidden text-xs text-rose-400 hover:text-rose-300 underline">Arrêter le son</button>
+        </div>
+      </div>
+
+      <!-- Song Selector -->
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 shadow-xl flex-1 flex flex-col">
+        <h2 class="text-lg font-bold mb-4 flex items-center gap-2 text-indigo-400">
+          <i data-lucide="disc" class="w-5 h-5"></i> Choisissez un Morceau
+        </h2>
+        <div class="space-y-3 overflow-y-auto max-h-[450px] pr-1 flex-1" id="song-list">
+          <!-- Dynamic Song List will be injected here -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Right Column: Interactive Tablature & Visualizer -->
+    <section class="lg:col-span-8 flex flex-col gap-6">
+      
+      <!-- Active Song Player -->
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 shadow-xl flex flex-col gap-6 relative overflow-hidden">
+        <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500"></div>
+        
+        <!-- Song Info & Controls -->
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-slate-800">
+          <div>
+            <span id="active-difficulty" class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">Débutant</span>
+            <h2 id="active-title" class="text-2xl font-extrabold mt-1 text-white">Sélectionnez un morceau</h2>
+            <p id="active-artist" class="text-sm text-slate-400">Choisissez dans la liste pour commencer à jouer</p>
+          </div>
+          
+          <!-- Playback Controls -->
+          <div class="flex items-center gap-3 flex-wrap">
+            <div class="flex items-center bg-slate-800 rounded-xl p-1 border border-slate-700">
+              <button id="btn-play" class="p-2.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white transition-all shadow-md shadow-indigo-600/10" title="Lire / Pause">
+                <i data-lucide="play" class="w-5 h-5" id="play-icon"></i>
+              </button>
+              <button id="btn-stop" class="p-2.5 rounded-lg text-slate-400 hover:text-white transition-all" title="Arrêter">
+                <i data-lucide="square" class="w-5 h-5"></i>
+              </button>
             </div>
 
-            <div class="fretboard-container">
-                <div class="fretboard-scroll">
-                    <div class="fretboard" id="fretboard">
-                        <!-- Généré dynamiquement en JS -->
-                    </div>
+            <!-- Tempo Control -->
+            <div class="flex items-center gap-2 bg-slate-800 px-3 py-2 rounded-xl border border-slate-700">
+              <i data-lucide="gauge" class="w-4 h-4 text-slate-400"></i>
+              <div class="flex flex-col">
+                <span class="text-[10px] text-slate-400 font-semibold uppercase tracking-wider">Tempo</span>
+                <div class="flex items-center gap-2">
+                  <input type="range" id="tempo-slider" min="40" max="200" value="100" class="w-20 h-1 bg-slate-700 rounded-lg appearance-none cursor-pointer accent-indigo-500">
+                  <span id="tempo-val" class="text-xs font-bold text-indigo-400 min-w-[45px] text-right">100 BPM</span>
                 </div>
-                <div class="scroll-indicator"><i class="fa-solid fa-arrows-left-right"></i> Faites défiler vers la droite pour plus de frettes</div>
+              </div>
             </div>
-        </section>
+          </div>
+        </div>
 
-        <!-- SECTION ACCORDEUR (TUNER) -->
-        <section id="tuner-tab" class="tab-content">
-            <div class="card tuner-card">
-                <h2><i class="fa-solid fa-wave-square"></i> Accordeur de Référence</h2>
-                <p>Cliquez sur une corde pour entendre sa note de référence (Accordage Standard E-A-D-G).</p>
-                <div class="tuner-pegs">
-                    <button class="peg-btn" data-note="G" data-octave="2">G <span class="sub">Sol</span></button>
-                    <button class="peg-btn" data-note="D" data-octave="2">D <span class="sub">Ré</span></button>
-                    <button class="peg-btn" data-note="A" data-octave="1">A <span class="sub">La</span></button>
-                    <button class="peg-btn" data-note="E" data-octave="1">E <span class="sub">Mi</span></button>
-                </div>
-                <button id="stop-tuner" class="btn btn-danger"><i class="fa-solid fa-stop"></i> Arrêter le son</button>
+        <!-- Interactive Tablature Display -->
+        <div class="relative bg-slate-950 rounded-xl p-4 border border-slate-800 overflow-x-auto scrollbar-thin" id="tab-container">
+          <div class="min-w-[600px] relative py-4" id="tab-track">
+            <!-- 4 Strings Visual Lines -->
+            <div class="absolute inset-0 flex flex-col justify-between pointer-events-none py-6 px-4">
+              <div class="w-full h-[1px] bg-slate-800/80 relative"><span class="absolute -left-3 -top-2 text-[10px] font-bold text-slate-500">G</span></div>
+              <div class="w-full h-[1px] bg-slate-800/80 relative"><span class="absolute -left-3 -top-2 text-[10px] font-bold text-slate-500">D</span></div>
+              <div class="w-full h-[1px] bg-slate-800/80 relative"><span class="absolute -left-3 -top-2 text-[10px] font-bold text-slate-500">A</span></div>
+              <div class="w-full h-[1px] bg-slate-800/80 relative"><span class="absolute -left-3 -top-2 text-[10px] font-bold text-slate-500">E</span></div>
             </div>
-        </section>
 
-        <!-- SECTION METRONOME -->
-        <section id="metronome-tab" class="tab-content">
-            <div class="card metronome-card">
-                <h2><i class="fa-solid fa-clock"></i> Métronome</h2>
-                <div class="tempo-display">
-                    <span id="bpm-value">100</span> <span class="bpm-unit">BPM</span>
-                </div>
-                <div class="visual-beat-container">
-                    <div class="beat-indicator" id="beat-1"></div>
-                    <div class="beat-indicator" id="beat-2"></div>
-                    <div class="beat-indicator" id="beat-3"></div>
-                    <div class="beat-indicator" id="beat-4"></div>
-                </div>
-                <div class="metronome-controls">
-                    <button class="btn-round" id="bpm-minus"><i class="fa-solid fa-minus"></i></button>
-                    <input type="range" id="bpm-slider" min="40" max="220" value="100">
-                    <button class="btn-round" id="bpm-plus"><i class="fa-solid fa-plus"></i></button>
-                </div>
-                <button id="metronome-toggle" class="btn btn-primary"><i class="fa-solid fa-play"></i> Démarrer</button>
+            <!-- Playhead Cursor -->
+            <div id="playhead" class="absolute top-0 bottom-0 w-1 bg-indigo-500 shadow-[0_0_8px_#6366f1] z-10 transition-all duration-100 ease-linear left-0"></div>
+
+            <!-- Notes Container -->
+            <div id="notes-layer" class="relative h-24 z-20">
+              <!-- Notes will be dynamically placed here -->
             </div>
-        </section>
+          </div>
+        </div>
 
-        <!-- SECTION JEU / QUIZ -->
-        <section id="quiz-tab" class="tab-content">
-            <div class="card quiz-card">
-                <h2><i class="fa-solid fa-gamepad"></i> Entraînement du Manche</h2>
-                <p>Trouvez l'emplacement de la note demandée sur le manche !</p>
-                
-                <div id="quiz-start-screen">
-                    <button id="start-quiz-btn" class="btn btn-primary">Commencer le Quiz</button>
+        <!-- Virtual Fretboard Visualizer -->
+        <div class="bg-slate-950 rounded-xl p-4 border border-slate-800">
+          <h3 class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-3 flex items-center gap-1.5">
+            <i data-lucide="eye" class="w-4 h-4 text-indigo-400"></i> Visualisation du Manche (Frettes 0 à 12)
+          </h3>
+          <div class="relative overflow-x-auto">
+            <div class="min-w-[600px] fretboard-grid relative py-2">
+              <!-- Nut -->
+              <div class="absolute left-0 top-0 bottom-0 w-2 bg-amber-600/80 rounded-sm z-10"></div>
+              
+              <!-- Strings -->
+              <div class="flex flex-col justify-between h-24 relative z-20">
+                <!-- G String -->
+                <div class="fretboard-string flex items-center relative h-6" data-string="0">
+                  <div class="absolute left-0 right-0 h-[1px] bg-slate-400/60"></div>
                 </div>
+                <!-- D String -->
+                <div class="fretboard-string flex items-center relative h-6" data-string="1">
+                  <div class="absolute left-0 right-0 h-[1.5px] bg-slate-400/70"></div>
+                </div>
+                <!-- A String -->
+                <div class="fretboard-string flex items-center relative h-6" data-string="2">
+                  <div class="absolute left-0 right-0 h-[2px] bg-slate-300/80"></div>
+                </div>
+                <!-- E String -->
+                <div class="fretboard-string flex items-center relative h-6" data-string="3">
+                  <div class="absolute left-0 right-0 h-[2.5px] bg-amber-100/90"></div>
+                </div>
+              </div>
 
-                <div id="quiz-game-screen" style="display: none;">
-                    <div class="quiz-stats">
-                        <span>Score: <strong id="quiz-score">0</strong></span>
-                        <span>Question: <strong id="quiz-question-count">1/10</strong></span>
-                    </div>
-                    <div class="quiz-question">
-                        Trouvez la note : <span id="target-note-display">?</span>
-                    </div>
-                    <p class="quiz-instruction">Cliquez sur la bonne frette sur le manche ci-dessous !</p>
-                    <div class="fretboard-container">
-                        <div class="fretboard-scroll">
-                            <div class="fretboard" id="quiz-fretboard">
-                                <!-- Manche interactif pour le quiz -->
-                            </div>
-                        </div>
-                    </div>
-                    <div id="quiz-feedback" class="quiz-feedback"></div>
-                </div>
-
-                <div id="quiz-end-screen" style="display: none;">
-                    <h3>Entraînement Terminé !</h3>
-                    <p class="final-score">Votre score : <span id="final-score-val">0</span>/10</p>
-                    <button id="restart-quiz-btn" class="btn btn-primary">Recommencer</button>
-                </div>
+              <!-- Frets Markers & Numbers -->
+              <div class="absolute inset-0 flex justify-between pointer-events-none" id="fret-markers">
+                <!-- Will be generated dynamically in JS to align perfectly -->
+              </div>
             </div>
-        </section>
-    </main>
+          </div>
+        </div>
 
-    <nav class="bottom-nav">
-        <button class="nav-item active" data-tab="fretboard-tab">
-            <i class="fa-solid fa-guitar"></i>
-            <span>Manche</span>
-        </button>
-        <button class="nav-item" data-tab="tuner-tab">
-            <i class="fa-solid fa-wave-square"></i>
-            <span>Accordeur</span>
-        </button>
-        <button class="nav-item" data-tab="metronome-tab">
-            <i class="fa-solid fa-clock"></i>
-            <span>Métronome</span>
-        </button>
-        <button class="nav-item" data-tab="quiz-tab">
-            <i class="fa-solid fa-gamepad"></i>
-            <span>Quiz</span>
-        </button>
-    </nav>
+        <!-- Quick Tips -->
+        <div class="bg-indigo-950/30 border border-indigo-900/40 rounded-xl p-4 flex gap-3 items-start">
+          <i data-lucide="info" class="w-5 h-5 text-indigo-400 shrink-0 mt-0.5"></i>
+          <div class="text-xs text-indigo-200/80 leading-relaxed">
+            <strong class="text-indigo-300">Astuce de pro :</strong> Utilisez le synthétiseur intégré pour écouter le rythme exact de la ligne de basse. Ralentissez le tempo à l'aide du curseur pour travailler les passages techniques plus facilement ! Les cordes sont affichées de haut en bas : Sol (G), Ré (D), La (A), Mi (E).
+          </div>
+        </div>
 
-    <script src="app.js"></script>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-slate-900 border-t border-slate-800 py-6 px-4 mt-12 text-center text-xs text-slate-500">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+      <p>&copy; 2024 BassMaster Pro. Conçu pour les bassistes de tous niveaux.</p>
+      <div class="flex gap-4">
+        <a href="#" class="hover:text-slate-300 transition-colors">Mentions légales</a>
+        <a href="#" class="hover:text-slate-300 transition-colors">Support</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
 </body>
 </html>

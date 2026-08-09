@@ -1,22 +1,22 @@
 {
-  "name": "BassMaster - Apprendre la Basse",
+  "name": "BassMaster Pro",
   "short_name": "BassMaster",
-  "description": "Une application interactive pour apprendre le manche de la basse, s'accorder et s'entraîner au métronome.",
+  "description": "Apprenez et pratiquez la basse avec des tablatures interactives et intuitives.",
   "start_url": "index.html",
   "display": "standalone",
-  "background_color": "#0f0f14",
-  "theme_color": "#1a1a24",
+  "background_color": "#020617",
+  "theme_color": "#1e1b4b",
   "orientation": "portrait-primary",
   "icons": [
     {
-      "src": "https://cdn-icons-png.flaticon.com/512/3005/3005177.png",
+      "src": "https://images.unsplash.com/photo-1564186763535-ebb21ef5277f?auto=format&fit=crop&w=192&q=80",
       "sizes": "192x192",
-      "type": "image/png"
+      "type": "image/jpeg"
     },
     {
-      "src": "https://cdn-icons-png.flaticon.com/512/3005/3005177.png",
+      "src": "https://images.unsplash.com/photo-1564186763535-ebb21ef5277f?auto=format&fit=crop&w=512&q=80",
       "sizes": "512x512",
-      "type": "image/png"
+      "type": "image/jpeg"
     }
   ]
 }
